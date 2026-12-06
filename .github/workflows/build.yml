@@ -37,6 +37,14 @@ jobs:
           submodules: recursive
           path: 'retsnoop'
 
+      - name: Cache cargo registry
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/registry
+          key: cargo-${{ hashFiles('retsnoop/sidecar/Cargo.lock') }}
+          restore-keys: |
+            cargo-
+
       - name: Build retsnoop
         working-directory: 'retsnoop'
         run: |
